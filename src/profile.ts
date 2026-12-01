@@ -63,4 +63,28 @@ export function profileFromStrings(
   return { ok: true, ...profile(moves) };
 }
 
+/**
+ * Side-by-side of two move lists. netAddsDelta is a.netAdds - b.netAdds.
+ * Does not claim either list is a live position.
+ */
+export function compareProfiles(
+  a: readonly Move[],
+  b: readonly Move[]
+): {
+  a: Profile;
+  b: Profile;
+  netAddsDelta: number;
+  aMoreNegative: boolean;
+} {
+  const pa = profile(a);
+  const pb = profile(b);
+  const netAddsDelta = pa.netAdds - pb.netAdds;
+  return {
+    a: pa,
+    b: pb,
+    netAddsDelta,
+    aMoreNegative: netAddsDelta < 0,
+  };
+}
+
 export const SAMPLE_MOVES: Move[] = ["add", "hold", "remove", "remove"];
