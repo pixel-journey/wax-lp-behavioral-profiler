@@ -17,14 +17,15 @@ The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass)
 | `profile(["add", "remove"])` | label `steady` (equal is not churn) |
 | `profile([])` | label `empty` |
 | `profile(["remove", "hold", "remove"])` | maxRemoveStreak **1** (hold breaks the run) |
+| `compareProfiles(SAMPLE, [add, remove])` | netAddsDelta **−1**, aMoreNegative true |
 | unknown move | throws / `profileFromStrings` returns ok false |
 
 ## What is in the repo
 
 | Piece | Role |
 | --- | --- |
-| `src/profile.ts` | `profile`, `profileFromStrings`, sample |
-| `src/profile.test.ts` | counts, streak, unknown |
+| `src/profile.ts` | `profile`, `profileFromStrings`, **`compareProfiles`**, sample |
+| `src/profile.test.ts` | counts, streak, compare, unknown |
 | `src/Demo.tsx` | interactive move list |
 | [docs/API-USAGE.md](docs/API-USAGE.md) | Not Alcor |
 
