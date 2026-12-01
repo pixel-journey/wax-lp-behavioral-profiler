@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SAMPLE_MOVES, profile, profileFromStrings } from "./profile";
+import { SAMPLE_MOVES, compareProfiles, profile, profileFromStrings } from "./profile";
 
 describe("lp moves", () => {
   it("labels churn when removes outnumber adds", () => {
@@ -29,5 +29,13 @@ describe("lp moves", () => {
   it("refuses an unknown move string", () => {
     expect(() => profile(["add", "swap" as never])).toThrow(/add, remove, or hold/);
     expect(profileFromStrings(["add", "swap"]).ok).toBe(false);
+  });
+
+  it("compareProfiles ranks sample more negative than an equal pair", () => {
+    const row = compareProfiles(SAMPLE_MOVES, ["add", "remove"]);
+    expect(row.a.label).toBe("churn");
+    expect(row.b.label).toBe("steady");
+    expect(row.netAddsDelta).toBe(-1);
+    expect(row.aMoreNegative).toBe(true);
   });
 });
