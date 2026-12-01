@@ -19,8 +19,9 @@ export function Demo() {
       <p className="kicker">Educational reference · Pixel Journey</p>
       <h1>Adds, removes, holds</h1>
       <p className="lede">
-        The label is <strong>churn</strong> when removes outnumber adds. Holds do not
-        count either way. This is not a fee score and not an Alcor parse.
+        The label is <strong>churn</strong> when removes outnumber adds. Holds do not count
+        either way. Max remove streak is consecutive removes only — add or hold breaks the run.
+        Not a fee score and not an Alcor parse.
       </p>
 
       <section
@@ -48,8 +49,10 @@ export function Demo() {
         Moves: {moves.length ? moves.join(", ") : "(none)"}
       </p>
       <p>
-        Adds <strong>{view.adds}</strong>, removes <strong>{view.removes}</strong>,
-        holds <strong>{view.holds}</strong>. Label <strong>{view.label}</strong>.
+        Adds <strong>{view.adds}</strong>, removes <strong>{view.removes}</strong>, holds{" "}
+        <strong>{view.holds}</strong>. Label <strong>{view.label}</strong>. Net adds{" "}
+        <strong>{view.netAdds}</strong>. Max remove streak{" "}
+        <strong>{view.maxRemoveStreak}</strong>.
       </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "1rem" }}>
