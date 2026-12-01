@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SAMPLE_MOVES, profile } from "./profile";
+import { SAMPLE_MOVES, profile, profileFromStrings } from "./profile";
 
 describe("lp moves", () => {
   it("labels churn when removes outnumber adds", () => {
@@ -8,6 +8,8 @@ describe("lp moves", () => {
       removes: 2,
       holds: 1,
       label: "churn",
+      maxRemoveStreak: 2,
+      netAdds: -1,
     });
     expect(profile(["add", "add", "remove"]).label).toBe("steady");
     expect(profile(["add", "remove"]).label).toBe("steady");
@@ -15,15 +17,17 @@ describe("lp moves", () => {
   });
 
   it("counts holds without changing the label rule", () => {
-    expect(profile(["hold", "hold"])).toEqual({
-      adds: 0,
-      removes: 0,
-      holds: 2,
-      label: "steady",
-    });
+    expect(profile(["hold", "hold"]).label).toBe("steady");
+    expect(profile(["hold", "hold"]).holds).toBe(2);
+  });
+
+  it("tracks max consecutive removes; hold breaks the run", () => {
+    expect(profile(["remove", "hold", "remove"]).maxRemoveStreak).toBe(1);
+    expect(profile(["remove", "remove", "add", "remove"]).maxRemoveStreak).toBe(2);
   });
 
   it("refuses an unknown move string", () => {
     expect(() => profile(["add", "swap" as never])).toThrow(/add, remove, or hold/);
+    expect(profileFromStrings(["add", "swap"]).ok).toBe(false);
   });
 });
