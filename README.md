@@ -9,31 +9,24 @@
 
 The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass).
 
-## Related
-
-- [collect labels](https://github.com/pixel-journey/wax-lp-fee-lifecycle-auditor) — the move after a collect, not this count
-- [moved share](https://github.com/pixel-journey/wax-alcor-pool-migration-tracker)
-- [alcor-exchange](https://github.com/alcor-exchange) — not parsed here
-
 ## What is true (executed)
 
 | Rule | Result |
 | --- | --- |
-| `profile(SAMPLE_MOVES)` | `{ adds: 1, removes: 2, holds: 1, label: "churn" }` |
+| `profile(SAMPLE_MOVES)` | adds 1, removes 2, holds 1, label `churn`, maxRemoveStreak 2, netAdds −1 |
 | `profile(["add", "remove"])` | label `steady` (equal is not churn) |
 | `profile([])` | label `empty` |
-| unknown move | throws |
-| usecases | requests stay unsent |
+| `profile(["remove", "hold", "remove"])` | maxRemoveStreak **1** (hold breaks the run) |
+| unknown move | throws / `profileFromStrings` returns ok false |
 
 ## What is in the repo
 
 | Piece | Role |
 | --- | --- |
-| `src/profile.ts` | `profile`, `SAMPLE_MOVES` |
-| `src/profile.test.ts` | the executed counts |
-| `src/usecases.ts` | unsent Alcor and history sketches |
-| `src/Demo.tsx` | interactive count preview |
-| Docs | EDUCATION · POLICY · SECURITY · ARCHITECTURE · VERIFICATION-LOG |
+| `src/profile.ts` | `profile`, `profileFromStrings`, sample |
+| `src/profile.test.ts` | counts, streak, unknown |
+| `src/Demo.tsx` | interactive move list |
+| [docs/API-USAGE.md](docs/API-USAGE.md) | Not Alcor |
 
 ## Run
 
@@ -43,14 +36,9 @@ npm test
 npm run dev
 ```
 
-## Best practice and the opposite
+## Related
 
-**Do** keep the classifier pure so tests never need a node.  
-**Do** treat the label as a teaching comparison, not a judgment of an account.  
-**Do** re-derive moves from real history only in a host that you control and audit.
-
-**Do not** call Alcor or Hyperion from the unit tests.  
-**Do not** invent a fee, APY, or risk score from these three counts.  
-**Do not** treat a transfer on `swap.alcor` as automatically an add or a remove.
+- [wax-lp-fee-lifecycle-auditor](https://github.com/pixel-journey/wax-lp-fee-lifecycle-auditor)
+- [wax-alcor-pool-migration-tracker](https://github.com/pixel-journey/wax-alcor-pool-migration-tracker)
 
 MIT — Pixel Journey
